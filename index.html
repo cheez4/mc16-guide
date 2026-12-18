@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,7 +6,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>MC16 | Player Development Guide</title>
+<meta name="description" content="The Shadow Warriors Rise of Kingdoms Player Development Guide. Learn strategies, improve your progression and grow stronger together. Brought to you by HowieDew of MC16.">
+
+<title>Shadow Warriors | Player Development Guide</title>
+
+<link rel="stylesheet" href="style.css">
 
 <style>
 
@@ -17,6 +22,7 @@
     --border: #b99a55;
     --text: #e2e8f0;
     --muted: #aab8ca;
+    --green: #86d9a0;
 }
 
 * {
@@ -42,7 +48,7 @@ body {
 
 header {
     text-align: center;
-    padding: 65px 20px;
+    padding: 55px 20px;
     background: linear-gradient(145deg, #293c54, #141e2c);
     border-bottom: 3px solid var(--border);
 }
@@ -54,10 +60,10 @@ header {
 }
 
 .logo {
-    font-size: clamp(60px, 12vw, 100px);
+    font-size: clamp(28px, 6vw, 52px);
     font-weight: 900;
     color: var(--gold);
-    margin: 0;
+    margin: 15px 0;
     line-height: 1.2;
 }
 
@@ -143,18 +149,35 @@ main {
 }
 
 .guide-card {
+    display: block;
     background: var(--card);
     border: 1px solid #526079;
     border-left: 4px solid var(--border);
     border-radius: 8px;
     padding: 22px;
     transition: 0.2s;
+    text-decoration: none;
+    color: var(--text);
 }
 
-.guide-card:hover {
-    border-color: var(--gold);
+.guide-card.available {
+    border-left: 4px solid var(--green);
+    cursor: pointer;
+}
+
+.guide-card.available:hover {
+    border-color: var(--green);
     background: #2c4059;
     transform: translateY(-3px);
+}
+
+.guide-card.available:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 4px;
+}
+
+.guide-card.coming-soon {
+    opacity: 0.85;
 }
 
 .guide-number {
@@ -192,6 +215,65 @@ main {
     padding: 4px 10px;
 }
 
+.badge.available {
+    color: var(--green);
+    border-color: #508b61;
+    background: #193429;
+}
+
+.read-guide {
+    display: block;
+    margin-top: 15px;
+    color: var(--green);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.guide-progress {
+    background: var(--card);
+    border: 1px solid #526079;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 25px 0;
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: var(--gold);
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.progress-count {
+    color: var(--green);
+    font-size: 14px;
+}
+
+.progress-track {
+    height: 14px;
+    background: var(--background);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 20%;
+    background: var(--green);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.progress-note {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 10px 0 0;
+}
+
 .philosophy {
     margin-top: 40px;
     padding: 25px;
@@ -225,7 +307,7 @@ footer h2 {
 }
 
 .footer-logo {
-    font-size: 30px;
+    font-size: clamp(20px, 5vw, 30px);
     font-weight: bold;
     color: white;
 }
@@ -246,11 +328,20 @@ footer h2 {
     }
 
     header {
-        padding: 40px 15px;
+        padding: 35px 15px;
+    }
+
+    .game-title {
+        letter-spacing: 3px;
+        font-size: 12px;
     }
 
     main {
         padding: 20px;
+    }
+
+    .section-title {
+        font-size: 23px;
     }
 
     .guide-grid {
@@ -264,6 +355,23 @@ footer h2 {
     .credit {
         padding: 12px 5px;
         font-size: 14px;
+    }
+
+    footer h2 {
+        font-size: 21px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .guide-card,
+    .progress-fill {
+        transition: none;
+    }
+
+    .guide-card.available:hover {
+        transform: none;
     }
 
 }
@@ -280,7 +388,7 @@ footer h2 {
 
     <div class="game-title">RISE OF KINGDOMS</div>
 
-    <div class="logo notranslate">MC16</div>
+    <div class="logo notranslate">SHADOW WARRIORS</div>
 
     <h1>PLAYER DEVELOPMENT GUIDE</h1>
 
@@ -305,9 +413,10 @@ footer h2 {
 <h2 class="section-title">Introduction</h2>
 
 <p>
-Welcome to the MC16 Player Development Guide, a growing
-collection of knowledge, strategies and recommendations
-designed to help every member reach their full potential.
+Welcome to the Shadow Warriors Player Development Guide,
+a growing collection of knowledge, strategies and
+recommendations designed to help every member of our
+alliance family reach their full potential.
 </p>
 
 <p>
@@ -315,6 +424,12 @@ Whether you're a free-to-play player or someone who spends
 money, understanding the game and making better use of
 your resources can make a massive difference in your
 progression.
+</p>
+
+<p>
+This guide is intended to benefit all alliances within
+the Shadow Warriors family, regardless of individual
+power, experience or spending habits.
 </p>
 
 <div class="highlight">
@@ -358,17 +473,60 @@ build upon that knowledge and create an easy-to-understand
 resource that everyone can benefit from.
 </p>
 
+<p>
+As this guide continues to develop, we welcome contributions
+from experienced and developing players across the entire
+Shadow Warriors alliance family.
+</p>
+
 <h2 class="section-title">Guide Contents</h2>
 
 <p>
 Explore our growing collection of guides and strategies
 to improve your individual progression and strengthen
-our alliance.
+our alliance family.
 </p>
+
+<div class="guide-progress">
+
+    <div class="progress-heading">
+
+        <span>Guide Development Progress</span>
+
+        <span class="progress-count" id="progress-count">
+            2 / 10 Sections Available
+        </span>
+
+    </div>
+
+    <div class="progress-track"
+         id="progress-track"
+         role="progressbar"
+         aria-label="Guide development progress"
+         aria-valuemin="0"
+         aria-valuemax="10"
+         aria-valuenow="2">
+
+        <div class="progress-fill"
+             id="progress-fill"></div>
+
+    </div>
+
+    <p class="progress-note">
+        This guide is actively being developed.
+        New sections and improvements will be added over time.
+    </p>
+
+</div>
 
 <div class="guide-grid">
 
-<div class="guide-card">
+
+<!-- SECTION 01 -->
+
+
+<a class="guide-card available"
+   href="guides/barbarian-forts.html">
 
     <div class="guide-number">SECTION 01</div>
 
@@ -381,11 +539,18 @@ our alliance.
     and accelerate your progression through barbarian forts.
     </p>
 
-    <span class="badge">COMING SOON</span>
+    <span class="badge available">AVAILABLE</span>
 
-</div>
+    <span class="read-guide">Read Guide →</span>
 
-<div class="guide-card">
+</a>
+
+
+<!-- SECTION 02 -->
+
+
+<a class="guide-card available"
+   href="guides/rally-method.html">
 
     <div class="guide-number">SECTION 02</div>
 
@@ -396,13 +561,20 @@ our alliance.
     <p>
     Learn how efficient rally participation can increase
     alliance gifts and benefit every member.
+    Includes an interactive alliance gift calculator.
     </p>
 
-    <span class="badge">COMING SOON</span>
+    <span class="badge available">AVAILABLE</span>
 
-</div>
+    <span class="read-guide">Read Guide →</span>
 
-<div class="guide-card">
+</a>
+
+
+<!-- SECTION 03 -->
+
+
+<div class="guide-card coming-soon">
 
     <div class="guide-number">SECTION 03</div>
 
@@ -419,7 +591,11 @@ our alliance.
 
 </div>
 
-<div class="guide-card">
+
+<!-- SECTION 04 -->
+
+
+<div class="guide-card coming-soon">
 
     <div class="guide-number">SECTION 04</div>
 
@@ -436,7 +612,11 @@ our alliance.
 
 </div>
 
-<div class="guide-card">
+
+<!-- SECTION 05 -->
+
+
+<div class="guide-card coming-soon">
 
     <div class="guide-number">SECTION 05</div>
 
@@ -453,7 +633,11 @@ our alliance.
 
 </div>
 
-<div class="guide-card">
+
+<!-- SECTION 06 -->
+
+
+<div class="guide-card coming-soon">
 
     <div class="guide-number">SECTION 06</div>
 
@@ -470,7 +654,11 @@ our alliance.
 
 </div>
 
-<div class="guide-card">
+
+<!-- SECTION 07 -->
+
+
+<div class="guide-card coming-soon">
 
     <div class="guide-number">SECTION 07</div>
 
@@ -487,7 +675,11 @@ our alliance.
 
 </div>
 
-<div class="guide-card">
+
+<!-- SECTION 08 -->
+
+
+<div class="guide-card coming-soon">
 
     <div class="guide-number">SECTION 08</div>
 
@@ -504,7 +696,11 @@ our alliance.
 
 </div>
 
-<div class="guide-card">
+
+<!-- SECTION 09 -->
+
+
+<div class="guide-card coming-soon">
 
     <div class="guide-number">SECTION 09</div>
 
@@ -521,7 +717,11 @@ our alliance.
 
 </div>
 
-<div class="guide-card">
+
+<!-- SECTION 10 -->
+
+
+<div class="guide-card coming-soon">
 
     <div class="guide-number">SECTION 10</div>
 
@@ -540,8 +740,13 @@ our alliance.
 
 </div>
 
+
+<!-- COMMUNITY PHILOSOPHY -->
+
+
 <div class="philosophy">
 
+<h2>Our Philosophy</h2>
 
 <p>
 Read the alliance mails. Read them again. Study the
@@ -551,6 +756,17 @@ information, understand it and apply it.
 <p>
 Those who consistently put in the effort will continue
 to grow, while those who don't risk being left behind.
+</p>
+
+<p>
+Share your knowledge. Help newer players. Learn from
+experienced players. Every member has something valuable
+to contribute.
+</p>
+
+<p>
+We may belong to different alliances, but we are all
+part of the same Shadow Warriors family.
 </p>
 
 <p>
@@ -566,35 +782,81 @@ and share our experiences.
 
 </main>
 
+
+<!-- FOOTER -->
+
+
 <footer>
 
 <h2>STRONGER INDIVIDUALLY.</h2>
 
 <h2>STRONGER TOGETHER.</h2>
 
-<p class="footer-logo notranslate">MC16 ⚔️</p>
+<p class="footer-logo notranslate">
+SHADOW WARRIORS ⚔️
+</p>
+
+<p>
+Brought to you by
+<strong class="notranslate">HowieDew of MC16</strong>
+</p>
 
 <p class="version">
-PLAYER DEVELOPMENT GUIDE | VERSION 1.0
+PLAYER DEVELOPMENT GUIDE | VERSION 1.1
 </p>
 
 </footer>
 
 </div>
 
+
+<!-- AUTOMATIC GUIDE PROGRESS -->
+
+
 <script>
 
-function googleTranslateElementInit() {
-    new google.translate.TranslateElement({
-        pageLanguage: 'en',
-        autoDisplay: false,
-        layout: google.translate.TranslateElement.InlineLayout.VERTICAL
-    }, 'google_translate_element');
-}
+(function () {
+
+    const total = document.querySelectorAll(
+        ".guide-grid .guide-card"
+    ).length;
+
+    const available = document.querySelectorAll(
+        ".guide-grid .guide-card.available"
+    ).length;
+
+    const percentage = total > 0
+        ? (available / total) * 100
+        : 0;
+
+    document.getElementById("progress-count")
+        .textContent =
+        available + " / " + total + " Sections Available";
+
+    document.getElementById("progress-fill")
+        .style.width = percentage + "%";
+
+    const track = document.getElementById("progress-track");
+
+    track.setAttribute("aria-valuemax", total);
+
+    track.setAttribute("aria-valuenow", available);
+
+})();
 
 </script>
 
-<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+<!-- SHARED BRANDING -->
+
+
+<script src="branding.js"></script>
+
+
+<!-- GOOGLE TRANSLATE -->
+
+
+<script src="translate.js"></script>
 
 </body>
 </html>
